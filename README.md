@@ -94,8 +94,8 @@ sem recorrer a simulação de bibliotecas proprietárias.
 
 O branch `portabilidade/mongodb` substitui o DynamoDB pelo MongoDB, mantendo o
 modelo FaaS e o comportamento observável das cinco rotas. O commit congelado
-antes da troca está na tag `baseline-portabilidade`, e a medição é reproduzida
-com `npm run metrica:portabilidade`.
+antes da troca está na tag `baseline-portabilidade`, que é também a ponta de
+`main`, e a medição é reproduzida com `npm run metrica:portabilidade`.
 
 A troca ficou contida na camada de infraestrutura. Domínio e aplicação não
 foram tocados, e nenhum dos sete arquivos de teste precisou ser alterado,
