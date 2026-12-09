@@ -89,3 +89,29 @@ violações da regra de dependência.
 Os testes em `tests/` exercitam entidades e casos de uso substituindo as
 dependências externas por implementações em memória das interfaces do domínio,
 sem recorrer a simulação de bibliotecas proprietárias.
+
+## Cenário de portabilidade
+
+O branch `portabilidade/mongodb` substitui o DynamoDB pelo MongoDB, mantendo o
+modelo FaaS e o comportamento observável das cinco rotas. O commit congelado
+antes da troca está na tag `baseline-portabilidade`, e a medição é reproduzida
+com `npm run metrica:portabilidade`.
+
+A troca ficou contida na camada de infraestrutura. Domínio e aplicação não
+foram tocados, e nenhum dos sete arquivos de teste precisou ser alterado,
+porque os testes substituem as dependências por implementações em memória das
+interfaces do domínio, e não por simulações da biblioteca do fornecedor.
+
+| Categoria | Arquivos | Linhas |
+| --- | --- | --- |
+| Domínio | 0 | 0 |
+| Aplicação | 0 | 0 |
+| Infraestrutura | 7 | 177 |
+| Testes | 0 | 0 |
+| Configuração | 3 | 24 |
+| Total | 10 | 201 |
+
+Os sete arquivos de infraestrutura incluem a remoção dos três adaptadores
+antigos e a escrita dos três novos. O Git não os registra como renomeação
+porque o conteúdo foi reescrito, então a contagem de linhas soma o que saiu e
+o que entrou.
