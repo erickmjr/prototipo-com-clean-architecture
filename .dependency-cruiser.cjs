@@ -10,20 +10,20 @@
 module.exports = {
   forbidden: [
     {
-      name: "dominio-sem-sdk",
+      name: "dominio-sem-driver",
       comment:
-        "A camada de domínio não deve importar o SDK do provedor de nuvem.",
+        "A camada de domínio não deve importar o driver do banco de dados.",
       severity: "error",
       from: { path: "^src/domain" },
-      to: { path: "^node_modules/@aws-sdk" }
+      to: { path: "^node_modules/mongodb" }
     },
     {
-      name: "aplicacao-sem-sdk",
+      name: "aplicacao-sem-driver",
       comment:
-        "A camada de aplicação não deve importar o SDK do provedor de nuvem.",
+        "A camada de aplicação não deve importar o driver do banco de dados.",
       severity: "error",
       from: { path: "^src/aplicacao" },
-      to: { path: "^node_modules/@aws-sdk" }
+      to: { path: "^node_modules/mongodb" }
     },
     {
       name: "dominio-nao-conhece-camadas-externas",
